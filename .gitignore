@@ -98,3 +98,13 @@ inputs/
 # Any folder containing 'scratch' including names that end with 'scratch' (case insensitive)
 *scratch/
 
+# Python build artifacts
+__pycache__/
+*.pyc
+build/
+dist/
+*.egg-info/
+.venv/
+
+# Exclude data downloaded from the ERA5-Land dataset (see https://cds.climate.copernicus.eu/cdsapp#!/dataset/reanalysis-era5-land?tab=overview)
+era5land-points_ssecr/results

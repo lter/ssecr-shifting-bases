@@ -11,7 +11,11 @@ import os
 import sys
 
 # Project directory
-project_dir = Path(r"C:\Users\deni_\OneDrive - USNH\Desktop\post doc\SSECR - course _ project\era5land-points_ssecr")
+### Nyika's Path
+project_dir = Path(r"C:\Users\nyca4176\Repos\ssecr-shifting-bases\era5land-points_ssecr")
+
+### Deni's path
+# project_dir = Path(r"C:\Users\deni_\OneDrive - USNH\Desktop\post doc\SSECR - course _ project\era5land-points_ssecr")
 
 config_file = project_dir / "my-config.yaml"
 
