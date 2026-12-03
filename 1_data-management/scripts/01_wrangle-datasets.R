@@ -63,11 +63,14 @@ unique(song_main$SamplingY)
 
 song_summary <- song_main %>%
   mutate(SamplingY = na_if(SamplingY, 0)) %>%   # treat 0 as a missing year
-  group_by(dataset, Citations, Site, Site_number, Latitude, Longitude, Elevation_m, Ecosystem) %>%
+  group_by(dataset, Site, Latitude, Longitude, Ecosystem) %>%
   summarise(
     start_year = if (all(is.na(SamplingY))) NA_real_ else min(SamplingY, na.rm = FALSE),
     end_year   = if (all(is.na(SamplingY))) NA_real_ else max(SamplingY, na.rm = FALSE),
     experiment_length_years = end_year - start_year + 1,   # single-year site = 1, not 0
+    Elevation_m = first(Elevation_m),
+    Exp_GCDFs = paste(unique(Exp_GCDFs), collapse = ","),
+    Citations = paste(unique(Citations), collapse = ","),
     qaqc_note  = paste(unique(na.omit(qaqc_note)), collapse = "") %>% na_if(""),
     .groups = "drop"
   )
@@ -166,16 +169,17 @@ unique(mesi_main$start_year)
 
 ## for each unique exp: extract experiment start (start_year), duration (duration), and the end date (end_year)
 mesi_summary_raw <- mesi_main %>%
-  filter(experiment_type=="field")  %>%
+  filter(experiment_type=="field") %>%
   group_by(study,lat,lon,ecosystem_type) %>%
   summarise(
     start_year = min(start_year),
-    duration   = max(duration),
+    duration = max(duration),
     end_year = max(as.numeric(str_extract(as.character(sampling_date),"\\d{4}$"))),
     citations = paste(unique(citation), collapse=","),
     treatments = paste(unique(treatment), collapse = ","),
-    elevation = max(elevation) +
-    .groups = "drop",
+    elevation = max(elevation),
+    study = paste(first(study), treatments, sep="_"),
+    .groups = "drop"
   )
 
 ## fill in missing values by calcuting from existing columns
