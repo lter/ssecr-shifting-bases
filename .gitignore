@@ -98,3 +98,11 @@ inputs/
 # Any folder containing 'scratch' including names that end with 'scratch' (case insensitive)
 *scratch/
 
+# Python build artifacts
+__pycache__/
+*.pyc
+build/
+dist/
+*.egg-info/
+.venv/
+
