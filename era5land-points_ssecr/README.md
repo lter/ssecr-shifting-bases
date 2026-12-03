@@ -24,6 +24,7 @@ cd C:\Users\YourName\Documents\your-tool-folder
 
 In this folder, make an environment and install the tool (type these into Anaconda Prompt line by line, pressing enter after each):
 
+  *Note from Nyika: on a windows you may need to use the full `python` instead of `py` for the commands*
    ```
    py -m venv .venv
    .venv\Scripts\activate  #non-windows users:   python3 -m venv .venv, then source .venv/bin/activate        
@@ -33,17 +34,18 @@ In this folder, make an environment and install the tool (type these into Anacon
    ```
    You should see the installed package and its dependencies.
 
-2. **A Copernicus account.** Register at https://cds.climate.copernicus.eu (free).
+1. **A Copernicus account.** Register at https://cds.climate.copernicus.eu (free).
 
-3. **Accept the dataset's licence.** Signed in, open
+2. **Accept the dataset's licence.** Signed in, open
    https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=download,
    scroll to the bottom of the form and accept the terms of use. Without this, every request
    is refused.
 
-4. **Save your API key.** Signed in, open https://cds.climate.copernicus.eu/how-to-api. It shows
+3. **Save your API key.** Signed in, open https://cds.climate.copernicus.eu/how-to-api. It shows
    two lines, `url: ...` and `key: ...`, with your own key. Copy them into a plain text file named
    `.cdsapirc` in your home folder (on Windows, `C:\Users\<you>\.cdsapirc`, with no `.txt` at
    the end). Keep this file private: it is your password to the Climate Data Store.
+*Note from Nyika: on a windows the rename was hard I kept getting the .txt added and had to use powershell to rename `Rename-Item "C:\Users\nyca4176\.cdsapirc.txt" ".cdsapirc"`*
 
 ## Update site.csv file and package specifications
 
@@ -61,6 +63,11 @@ location_columns:
 # Run 01_run_era5land.py or the Rstudio version
 This script 01_run_era5land.py runs the package, described in more detail below. Script must be run in the same environment as above.
 You should be able to just edit the file path of where the tool is living and then run entire script
+
+*Notes From Nyika run*
+* *Had to add my own hardcoded file path to the `01_run_era_5Land.py` around line 14. Commented out Deni's path.*
+* *Had to `Ctrl+Shift+P` to open the Command Palette and then `Python: Select Interpreter` then `Enter interpreter path` and point to the file path where I saved the .venv when setting up the environment. Then it ran.
+  * `C:\Users\nyca4176\Repos\ssecr-shifting-bases\era5land-points_ssecr\.venv\Scripts\python.exe` for Nyika
 
 ```
 era5land-points my-config.yaml
