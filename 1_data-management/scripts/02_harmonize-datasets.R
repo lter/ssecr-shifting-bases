@@ -35,6 +35,29 @@ harmonized_data <- ltertools::harmonize(
 
 glimpse(harmonized_data)
 
+# PART 6: HARMONIZE MANIPULATION TYPE CODES ---
+harmonized_data <- harmonized_data %>%
+  mutate(
+    manipulation_original = manipulation,
+    manipulation = str_replace_all(manipulation, "\\s|[(),]", ""),
+    manipulation = str_replace_all(manipulation, c(
+      "eCO2" = "CO2",
+      "eN" = "N",
+      "w" = "W",
+      "c" = "CO2",
+      "i" = "P",
+      "f" = "N",
+      "s" = "S",
+      "d" = "P"
+    ))
+  ) %>%
+  mutate(manipulation = sapply(
+    str_extract_all(manipulation, "CO2|DP|IP|W|P|N|S"),
+    function(x) paste(sort(unique(x)), collapse = "+")
+  ))
+
+harmonized_data <- harmonized_data[,-15]
+
 # PART X: SAVE OUTPUTS ---- (and report out that script is done. This always last.)
 out_path <- here::here("1_data-management", "data", "derived_data", "harmonized_data.csv")
 write_csv(harmonized_data, out_path)

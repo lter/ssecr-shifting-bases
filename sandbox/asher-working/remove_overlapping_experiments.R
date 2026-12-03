@@ -2,7 +2,7 @@
 # Deleting overlapping experiments
 
 # PART 1: SETUP ---- (libraries and sourcing using `here`)
-librarian::shelf(googledrive, tidyr, dplyr, stringr, here, readr,sf)
+librarian::shelf(googledrive, tidyr, dplyr, stringr, here, readr,sf,igraph)
 
 # PART 2: USER INPUTS ---- (keep user inputs and switches in one place)
 
@@ -21,7 +21,7 @@ gce_harmonized <- gce_harmonized %>%
     experiment_length_years = coalesce(experiment_length_years, end_year-start_year+1)
   )
 
-#remove experiments with insufficient date data
+#remove experiments with insufficient date or location data
 gce_harmonized <- gce_harmonized %>% 
   drop_na(start_year, end_year, experiment_length_years,lattitude_dd,longitude_dd)
 
@@ -38,10 +38,7 @@ gce_harmonized$spatial_group <- groups
 # PART 6: FILTER OUT OVERLAPPING EXPERIMENTS ---
 # remove experiments with overlapping locations and start years
 gce_unique <- gce_harmonized %>%
-  group_by(spatial_group, start_year) %>%
-  filter(n() > 1, !is.na(start_year)) %>%
-  ungroup() %>%
-  arrange(spatial_group, start_year, source)
+  distinct(spatial_group,start_year, manipulation, .keep_all=TRUE)
 
 #complie a list of removed overlapping experiments to manually analyze
 overlap_summary <- gce_harmonized %>%
@@ -57,3 +54,5 @@ overlap_summary <- gce_harmonized %>%
   ) %>%
   filter(n_sources>1) %>%
   arrange(desc(n_rows))
+
+write.csv(gce_unique, derived_data_path)
